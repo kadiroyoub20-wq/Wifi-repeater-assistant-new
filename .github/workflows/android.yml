@@ -49,7 +49,7 @@ jobs:
         run: |
           mkdir -p www
           cp index.html www/index.html
-          cp wifi-house.png www/wifi-house.png
+          cp wifi-house.svg www/wifi-house.svg
           npm init -y
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap init "WiFi Repeater Assistant V2" "com.kadiro.wifirepeaterassistant.v2" --web-dir=www
