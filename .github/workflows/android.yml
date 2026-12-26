@@ -94,7 +94,7 @@ jobs:
           """
           s = s.replace("android {", "android {\n" + signing, 1)
           s = s.replace("buildTypes {", "buildTypes {\n        debug { signingConfig signingConfigs.stable }", 1)
-          s = re.sub(r'(release\\s*\\{)', r'\\1\\n            signingConfig signingConfigs.stable', s, count=1)
+          s = re.sub(r'(release\s*\{)', r'\1\n            signingConfig signingConfigs.stable', s, count=1)
           p.write_text(s)
           PY
         shell: bash
