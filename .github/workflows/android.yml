@@ -59,7 +59,7 @@ jobs:
           mirror = 'maven { url "https://maven-central.storage-download.googleapis.com/maven2" }'
           for p in Path("android").rglob("*.gradle"):
               data = p.read_text()
-              data = data.replace("repositories {", "repositories {\\n        " + mirror)
+              data = data.replace("repositories {", "repositories {\n        " + mirror)
               p.write_text(data)
           PY
           python3 - <<'PY'
