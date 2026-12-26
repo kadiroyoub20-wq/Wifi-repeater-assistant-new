@@ -29,7 +29,7 @@ jobs:
       - name: Install Android SDK
         run: |
           sudo apt-get update
-          sudo apt-get install -y unzip wget
+          sudo apt-get install -y unzip wget librsvg2-bin
           mkdir -p "$HOME/android-sdk/cmdline-tools"
           wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O tools.zip
           unzip -q tools.zip
@@ -55,6 +55,14 @@ jobs:
           npx cap init "WiFi Repeater Assistant V2" "com.kadiro.wifirepeaterassistant.v2" --web-dir=www
           npx cap add android
           npx cap sync android
+          rsvg-convert -w 512 -h 512 wifi-app-icon.svg -o app-icon.png
+          for spec in 'mdpi 48' 'hdpi 72' 'xhdpi 96' 'xxhdpi 144' 'xxxhdpi 192'; do
+            set -- $spec
+            mkdir -p android/app/src/main/res/mipmap-$1
+            rsvg-convert -w $2 -h $2 wifi-app-icon.svg -o android/app/src/main/res/mipmap-$1/ic_launcher.png
+            cp android/app/src/main/res/mipmap-$1/ic_launcher.png android/app/src/main/res/mipmap-$1/ic_launcher_round.png
+          done
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
 
       - name: Build APK
         run: |
