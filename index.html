@@ -4,78 +4,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مساعد مكرر الواي فاي</title>
+<title>WiFi Repeater Assistant V2</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #eef3f8;
-  margin: 0;
-  padding: 20px;
-  color: #172b4d;
-}
-header {
-  background: #0759a5;
-  color: white;
-  padding: 24px;
-  text-align: center;
-  border-radius: 16px;
-}
-.card {
-  background: white;
-  margin-top: 16px;
-  padding: 18px;
-  border-radius: 14px;
-  box-shadow: 0 2px 8px #0001;
-}
-button {
-  background: #0879d1;
-  color: white;
-  border: 0;
-  padding: 13px;
-  border-radius: 10px;
-  width: 100%;
-  font-size: 16px;
-  margin-top: 8px;
-}
-p { line-height: 1.8; }
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#101827;color:#fff}
+header{background:#087fca;padding:25px 15px;text-align:center}
+header h1{font-size:23px;margin:0 0 8px}
+header p{margin:0;color:#e5f5ff}
+main{padding:16px;max-width:600px;margin:auto}
+.card{background:#1d2b40;border:1px solid #30445e;border-radius:15px;padding:17px;margin:14px 0}
+.card h2{font-size:18px;color:#54c5ff;margin-top:0}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#0798e8;color:white;font-size:16px;font-weight:bold;margin-top:10px}
+button:active{opacity:.8}
+select,input{width:100%;padding:13px;border-radius:9px;border:1px solid #45617d;background:#101827;color:white;margin-top:10px;font-size:15px}
+.result{background:#101827;padding:12px;border-radius:9px;margin-top:12px;line-height:1.8}
+footer{text-align:center;color:#9aabc0;padding:25px;font-size:13px}
 </style>
 </head>
 <body>
-
 <header>
-  <h1>📶 مساعد مكرر الواي فاي</h1>
-  <p>دليلك لربط وإعداد مقوي الإشارة</p>
+<h1>📶 WiFi Repeater Assistant</h1>
+<p>مساعد إعداد مقوي الواي فاي - الإصدار الثاني</p>
 </header>
-
+<main>
 <div class="card">
-  <h2>📡 إعداد المقوي</h2>
-  <p>اتبع الخطوات التالية لربط جهازك:</p>
-  <p>1. وصل المقوي بالكهرباء.</p>
-  <p>2. انتظر حتى يعمل الجهاز.</p>
-  <p>3. افتح إعدادات Wi-Fi في هاتفك.</p>
-  <p>4. اتصل بشبكة المقوي.</p>
-  <p>5. افتح صفحة الإعداد الخاصة بجهازك، حسب دليل الشركة.</p>
+<h2>📡 معلومات الاتصال</h2>
+<p>اعرف معلومات شبكة هاتفك وإعدادات الاتصال.</p>
+<button onclick="networkInfo()">عرض معلومات الشبكة</button>
+<div class="result" id="network">اضغط على الزر لعرض المعلومات المتاحة.</div>
 </div>
 
 <div class="card">
-  <h2>🔗 الربط مع الراوتر</h2>
-  <p>اختر شبكة الراوتر الأصلية من صفحة إعداد المقوي.</p>
-  <p>أدخل كلمة مرور الشبكة واحفظ الإعدادات.</p>
+<h2>🔧 إعداد المقوي</h2>
+<p>اختر ماركة المقوي للحصول على إرشادات الإعداد.</p>
+<select id="brand">
+<option value="TP-Link">TP-Link</option>
+<option value="Tenda">Tenda</option>
+<option value="Mercusys">Mercusys</option>
+<option value="TOTOLINK">TOTOLINK</option>
+<option value="Xiaomi">Xiaomi</option>
+<option value="Other">ماركة أخرى</option>
+</select>
+<button onclick="guide()">عرض تعليمات الإعداد</button>
+<div class="result" id="instructions">اختر الماركة ثم اضغط الزر.</div>
 </div>
 
 <div class="card">
-  <h2>🔘 إعداد WPS</h2>
-  <p>إذا كان الراوتر والمقوي يدعمان WPS، يمكنك استخدام زر WPS وفق تعليمات الجهازين.</p>
+<h2>🌐 فتح صفحة المقوي</h2>
+<p>بعد الاتصال بشبكة المقوي، يمكنك تجربة عناوين الإعداد الشائعة.</p>
+<button onclick="openPage('http://192.168.0.1')">فتح 192.168.0.1</button>
+<button onclick="openPage('http://192.168.1.1')">فتح 192.168.1.1</button>
+<button onclick="openPage('http://192.168.10.1')">فتح 192.168.10.1</button>
 </div>
 
 <div class="card">
-  <h2>💡 نصائح مهمة</h2>
-  <p>ضع المقوي في مكان تصله فيه إشارة جيدة من الراوتر، وليس في منطقة انقطاع الإشارة.</p>
+<h2>📘 خطوات الربط</h2>
+<p>1. ضع المقوي قرب الراوتر.</p>
+<p>2. شغّل المقوي وانتظر حتى يصبح جاهزاً.</p>
+<p>3. افتح إعدادات Wi-Fi في الهاتف.</p>
+<p>4. اتصل بشبكة المقوي.</p>
+<p>5. افتح صفحة الإعداد واتبع تعليمات الشركة.</p>
+<p>6. اختر شبكة الراوتر وأدخل كلمة مرورها.</p>
 </div>
+</main>
+<footer>WiFi Repeater Assistant V2<br>مساعدك لإعداد شبكات Wi-Fi</footer>
 
-<footer style="text-align:center;margin-top:20px">
-  <p>تطوير kadiro © 2026</p>
-</footer>
-
+<script>
+function networkInfo(){
+ let el=document.getElementById('network');
+ if(!navigator.onLine){
+  el.innerHTML='حالة الإنترنت: غير متصل حالياً.';
+ }else{
+  el.innerHTML='حالة الاتصال: متصل بالإنترنت حسب المتصفح.<br>نوع الاتصال: '+(navigator.connection?.effectiveType || 'غير متاح')+'<br>ملاحظة: لا يمكن للمتصفح قراءة اسم شبكة Wi-Fi أو قوة الإشارة مباشرة.';
+ }
+}
+function guide(){
+ let b=document.getElementById('brand').value;
+ document.getElementById('instructions').innerHTML=
+ 'الماركة المختارة: '+b+'<br><br>'+
+ '• اتصل أولاً بشبكة المقوي من إعدادات الهاتف.<br>'+
+ '• افتح عنوان الإدارة الموجود على ملصق الجهاز أو دليل الشركة.<br>'+
+ '• سجّل الدخول ببيانات الجهاز.<br>'+
+ '• اختر وضع Repeater أو Range Extender إن كان متاحاً.<br>'+
+ '• اختر شبكة الراوتر وأدخل كلمة المرور ثم احفظ الإعدادات.<br><br>'+
+ 'قد تختلف الخطوات والعناوين حسب طراز الجهاز.';
+}
+function openPage(url){
+ window.open(url,'_blank');
+}
+</script>
 </body>
 </html>
