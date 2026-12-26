@@ -56,6 +56,14 @@ jobs:
           npx cap sync android
           python3 - <<'PY'
           from pathlib import Path
+          mirror = 'maven { url "https://maven-central.storage-download.googleapis.com/maven2" }'
+          for p in Path("android").rglob("*.gradle"):
+              data = p.read_text()
+              data = data.replace("repositories {", "repositories {\\n        " + mirror)
+              p.write_text(data)
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
           import os, re
           p = Path("android/app/build.gradle")
           data = p.read_text()
