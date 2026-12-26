@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#0639bb"/><stop offset="1" stop-color="#00105b"/></linearGradient>
+ <linearGradient id="device" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cbd8f4"/></linearGradient>
+ <linearGradient id="cyan" x2="0" y2="1"><stop stop-color="#55ffff"/><stop offset="1" stop-color="#00a9ff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="512" height="512" rx="110" fill="url(#bg)"/>
+<circle cx="256" cy="245" r="214" fill="none" stroke="#087bff" stroke-width="8" opacity=".32"/>
+<g fill="none" stroke="url(#cyan)" stroke-width="24" stroke-linecap="round" filter="url(#glow)">
+ <path d="M130 120 Q256 10 382 120"/><path d="M169 164 Q256 91 343 164"/><path d="M211 205 Q256 168 301 205"/>
+</g><circle cx="256" cy="230" r="13" fill="#42faff"/>
+<ellipse cx="256" cy="438" rx="162" ry="18" fill="#00cfff" opacity=".55" filter="url(#shadow)"/>
+<g>
+ <path d="M150 185 Q145 168 154 153 L169 105 Q174 91 188 95 Q202 99 198 115 L184 184Z" fill="url(#device)"/>
+ <path d="M362 185 L328 115 Q324 99 338 95 Q352 91 357 105 L372 153 Q381 168 376 185Z" fill="url(#device)"/>
+ <rect x="128" y="178" width="256" height="254" rx="48" fill="url(#device)" stroke="#fff" stroke-width="5"/>
+ <rect x="141" y="193" width="230" height="222" rx="38" fill="#f7f9ff"/>
+ <g fill="none" stroke="#0648e8" stroke-width="16" stroke-linecap="round">
+  <path d="M192 282 Q256 223 320 282"/><path d="M211 309 Q256 268 301 309"/><path d="M232 335 Q256 314 280 335"/>
+ </g><circle cx="256" cy="354" r="9" fill="#0648e8"/>
+ <rect x="232" y="385" width="48" height="12" rx="6" fill="#00dfff" filter="url(#glow)"/>
+ <g fill="#142a59"><rect x="145" y="270" width="9" height="27" rx="4"/><rect x="145" y="309" width="9" height="27" rx="4"/><rect x="145" y="348" width="9" height="27" rx="4"/></g>
+</g>
+<circle cx="378" cy="372" r="57" fill="#078d13" stroke="#9cff76" stroke-width="8"/>
+<path d="M348 371 L369 393 L412 347" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
