@@ -1,4 +1,3 @@
-
 name: Build Android APK
 
 on:
@@ -52,7 +51,7 @@ jobs:
           cp wifi-house.svg www/wifi-house.svg
           npm init -y
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
-          npx cap init "WiFi Repeater Assistant V2" "com.kadiro.wifirepeaterassistant.v2" --web-dir=www
+          npx cap init "WiFi Repeater Assistant" "com.kadiro.wifirepeater" --web-dir=www
           npx cap add android
           npx cap sync android
           rsvg-convert -w 512 -h 512 wifi-app-icon.svg -o app-icon.png
@@ -64,7 +63,47 @@ jobs:
           done
           rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
 
+      - name: Configure stable app signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          test -n "$ANDROID_KEYSTORE_BASE64" || (echo "Missing GitHub secret ANDROID_KEYSTORE_BASE64" && exit 1)
+          test -n "$ANDROID_KEYSTORE_PASSWORD" || (echo "Missing GitHub secret ANDROID_KEYSTORE_PASSWORD" && exit 1)
+          test -n "$ANDROID_KEY_ALIAS" || (echo "Missing GitHub secret ANDROID_KEY_ALIAS" && exit 1)
+          test -n "$ANDROID_KEY_PASSWORD" || (echo "Missing GitHub secret ANDROID_KEY_PASSWORD" && exit 1)
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/repeater-release.jks"
+          export SIGNING_KEYSTORE_PATH="$RUNNER_TEMP/repeater-release.jks"
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("android/app/build.gradle")
+          s = p.read_text()
+          s = re.sub(r'versionCode\\s+1', 'versionCode 2', s, count=1)
+          signing = """
+              signingConfigs {
+                  stable {
+                      storeFile file(System.getenv("SIGNING_KEYSTORE_PATH"))
+                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+                  }
+              }
+          """
+          s = s.replace("android {", "android {\\n" + signing, 1)
+          s = s.replace("buildTypes {", "buildTypes {\\n        debug { signingConfig signingConfigs.stable }\\n        release { signingConfig signingConfigs.stable }", 1)
+          p.write_text(s)
+          PY
+        shell: bash
+
       - name: Build APK
+        env:
+          SIGNING_KEYSTORE_PATH: ${{ runner.temp }}/repeater-release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           cd android
           chmod +x gradlew
