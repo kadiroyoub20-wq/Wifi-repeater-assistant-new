@@ -4,94 +4,205 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WiFi Repeater Assistant V2</title>
+<meta name="theme-color" content="#101b35">
+<title>WiFi Repeater Assistant V3</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#101827;color:#fff}
-header{background:#087fca;padding:25px 15px;text-align:center}
-header h1{font-size:23px;margin:0 0 8px}
-header p{margin:0;color:#e5f5ff}
-main{padding:16px;max-width:600px;margin:auto}
-.card{background:#1d2b40;border:1px solid #30445e;border-radius:15px;padding:17px;margin:14px 0}
-.card h2{font-size:18px;color:#54c5ff;margin-top:0}
-button{width:100%;padding:14px;border:0;border-radius:10px;background:#0798e8;color:white;font-size:16px;font-weight:bold;margin-top:10px}
-button:active{opacity:.8}
-select,input{width:100%;padding:13px;border-radius:9px;border:1px solid #45617d;background:#101827;color:white;margin-top:10px;font-size:15px}
-.result{background:#101827;padding:12px;border-radius:9px;margin-top:12px;line-height:1.8}
-footer{text-align:center;color:#9aabc0;padding:25px;font-size:13px}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#0b1224;
+ color:#fff;
+}
+header{
+ padding:25px 20px;
+ background:linear-gradient(135deg,#172b55,#087fba);
+ border-radius:0 0 28px 28px;
+}
+.logo{font-size:27px;font-weight:bold}
+header p{color:#d9eaff;font-size:14px}
+.container{padding:18px;max-width:650px;margin:auto}
+.card{
+ background:#17233d;
+ border:1px solid #293957;
+ border-radius:20px;
+ padding:18px;
+ margin-bottom:16px;
+ box-shadow:0 8px 25px #0003;
+}
+.hero{text-align:center;padding:12px}
+.hero img{
+ width:100%;
+ max-height:220px;
+ object-fit:contain;
+ border-radius:15px;
+}
+h2{font-size:18px;margin-top:5px}
+h3{font-size:16px;color:#64d9ff}
+p{line-height:1.8;color:#c7d4e9;font-size:14px}
+select,button{
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:12px;
+ font-size:15px;
+ margin-top:10px;
+}
+select{background:#263958;color:white}
+button{
+ background:linear-gradient(135deg,#08a9e9,#0875d1);
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+button.secondary{background:#293957}
+button:active{transform:scale(.98)}
+.status{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+.dot{
+ width:10px;height:10px;border-radius:50%;
+ background:#35d58a;display:inline-block;
+}
+.step{
+ padding:12px;
+ background:#223452;
+ border-radius:12px;
+ margin:9px 0;
+ color:#e7f0ff;
+ font-size:14px;
+ line-height:1.8;
+}
+footer{text-align:center;color:#8193b1;padding:20px;font-size:12px}
+.hidden{display:none}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>📶 WiFi Repeater Assistant</h1>
-<p>مساعد إعداد مقوي الواي فاي - الإصدار الثاني</p>
+ <div class="logo">📶 WiFi Repeater</div>
+ <p>مساعدك الذكي لإعداد وتقوية شبكة الواي فاي</p>
 </header>
-<main>
- <img src="wifi-house.png" alt="بيت مع WiFi" style="width:100%;border-radius:18px;margin:15px 0;">
-<div class="card">
-<h2>📡 معلومات الاتصال</h2>
-<p>اعرف معلومات شبكة هاتفك وإعدادات الاتصال.</p>
-<button onclick="networkInfo()">عرض معلومات الشبكة</button>
-<div class="result" id="network">اضغط على الزر لعرض المعلومات المتاحة.</div>
-</div>
 
-<div class="card">
-<h2>🔧 إعداد المقوي</h2>
-<p>اختر ماركة المقوي للحصول على إرشادات الإعداد.</p>
-<select id="brand">
-<option value="TP-Link">TP-Link</option>
-<option value="Tenda">Tenda</option>
-<option value="Mercusys">Mercusys</option>
-<option value="TOTOLINK">TOTOLINK</option>
-<option value="Xiaomi">Xiaomi</option>
-<option value="Other">ماركة أخرى</option>
-</select>
-<button onclick="guide()">عرض تعليمات الإعداد</button>
-<div class="result" id="instructions">اختر الماركة ثم اضغط الزر.</div>
-</div>
+<main class="container">
 
-<div class="card">
-<h2>🌐 فتح صفحة المقوي</h2>
-<p>بعد الاتصال بشبكة المقوي، يمكنك تجربة عناوين الإعداد الشائعة.</p>
-<button onclick="openPage('http://192.168.0.1')">فتح 192.168.0.1</button>
-<button onclick="openPage('http://192.168.1.1')">فتح 192.168.1.1</button>
-<button onclick="openPage('http://192.168.10.1')">فتح 192.168.10.1</button>
-</div>
+ <section class="card hero">
+  <img src="wifi-house.png" alt="بيت متصل بشبكة WiFi"
+  onerror="this.style.display='none'">
+  <h2>مرحباً بك 👋</h2>
+  <p>اضبط مقوي الإشارة الخاص بك بسهولة، خطوة بخطوة.</p>
+ </section>
 
-<div class="card">
-<h2>📘 خطوات الربط</h2>
-<p>1. ضع المقوي قرب الراوتر.</p>
-<p>2. شغّل المقوي وانتظر حتى يصبح جاهزاً.</p>
-<p>3. افتح إعدادات Wi-Fi في الهاتف.</p>
-<p>4. اتصل بشبكة المقوي.</p>
-<p>5. افتح صفحة الإعداد واتبع تعليمات الشركة.</p>
-<p>6. اختر شبكة الراوتر وأدخل كلمة مرورها.</p>
-</div>
+ <section class="card">
+  <div class="status">
+   <h2>📡 حالة اتصال الهاتف</h2>
+   <span class="dot"></span>
+  </div>
+  <p id="connection">جارٍ فحص حالة الاتصال...</p>
+  <button class="secondary" onclick="checkConnection()">تحديث حالة الاتصال</button>
+ </section>
+
+ <section class="card">
+  <h2>⚙️ اختر نوع المقوي</h2>
+  <p>اختر الشركة المصنّعة لعرض إرشادات الإعداد.</p>
+  <select id="brand" onchange="showGuide()">
+   <option value="">اختر الشركة</option>
+   <option value="tplink">TP-Link</option>
+   <option value="tenda">Tenda</option>
+   <option value="mercusys">Mercusys</option>
+   <option value="totolink">TOTOLINK</option>
+   <option value="other">شركة أخرى</option>
+  </select>
+  <div id="guide" class="hidden">
+   <h3 id="guideTitle"></h3>
+   <div id="guideSteps"></div>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>🌐 فتح صفحة إعداد الراوتر</h2>
+  <p>اتصل بشبكة المقوي أولاً، ثم جرّب عنوان الإدارة المناسب لجهازك.</p>
+  <button onclick="openRouter('192.168.0.1')">فتح 192.168.0.1</button>
+  <button onclick="openRouter('192.168.1.1')">فتح 192.168.1.1</button>
+  <button onclick="openRouter('192.168.10.1')">فتح 192.168.10.1</button>
+  <p>قد تختلف عناوين الدخول وبيانات كلمة المرور حسب الجهاز.</p>
+ </section>
+
+ <section class="card">
+  <h2>💡 نصائح لتحسين الإشارة</h2>
+  <div class="step">1️⃣ ضع المقوي في مكان تصل إليه إشارة جيدة من الراوتر.</div>
+  <div class="step">2️⃣ تجنب وضعه خلف الجدران السميكة أو قرب الأجهزة المسببة للتشويش.</div>
+  <div class="step">3️⃣ جرّب مكاناً مختلفاً حتى تحصل على اتصال أفضل.</div>
+  <div class="step">4️⃣ استخدم كلمة مرور قوية لشبكتك.</div>
+ </section>
+
+ <section class="card">
+  <h2>ℹ️ معلومات التطبيق</h2>
+  <p>WiFi Repeater Assistant</p>
+  <p>الإصدار V3.0</p>
+  <p>مساعد عربي لإعداد مقويات الواي فاي.</p>
+ </section>
+
 </main>
-<footer>WiFi Repeater Assistant V2<br>مساعدك لإعداد شبكات Wi-Fi</footer>
+
+<footer>صُنع بكل حب ❤️ | WiFi Repeater Assistant V3</footer>
 
 <script>
-function networkInfo(){
- let el=document.getElementById('network');
- if(!navigator.onLine){
-  el.innerHTML='حالة الإنترنت: غير متصل حالياً.';
+function checkConnection(){
+ const el=document.getElementById("connection");
+ if(navigator.onLine){
+  const type=navigator.connection?.effectiveType;
+  el.textContent="الهاتف متصل بالإنترنت"+(type?" - نوع الاتصال: "+type:"")+
+  ". هذه المعلومة لا تقيس قوة إشارة WiFi.";
  }else{
-  el.innerHTML='حالة الاتصال: متصل بالإنترنت حسب المتصفح.<br>نوع الاتصال: '+(navigator.connection?.effectiveType || 'غير متاح')+'<br>ملاحظة: لا يمكن للمتصفح قراءة اسم شبكة Wi-Fi أو قوة الإشارة مباشرة.';
+  el.textContent="الهاتف غير متصل بالإنترنت حالياً.";
  }
 }
-function guide(){
- let b=document.getElementById('brand').value;
- document.getElementById('instructions').innerHTML=
- 'الماركة المختارة: '+b+'<br><br>'+
- '• اتصل أولاً بشبكة المقوي من إعدادات الهاتف.<br>'+
- '• افتح عنوان الإدارة الموجود على ملصق الجهاز أو دليل الشركة.<br>'+
- '• سجّل الدخول ببيانات الجهاز.<br>'+
- '• اختر وضع Repeater أو Range Extender إن كان متاحاً.<br>'+
- '• اختر شبكة الراوتر وأدخل كلمة المرور ثم احفظ الإعدادات.<br><br>'+
- 'قد تختلف الخطوات والعناوين حسب طراز الجهاز.';
+window.addEventListener("online",checkConnection);
+window.addEventListener("offline",checkConnection);
+checkConnection();
+
+const guides={
+ tplink:{
+  title:"إعداد TP-Link",
+  steps:["وصّل المقوي بالكهرباء قرب الراوتر.","اتصل بشبكة المقوي من الهاتف.","افتح تطبيق Tether أو صفحة الإدارة.","اختر شبكة الراوتر وأدخل كلمة المرور.","احفظ الإعدادات وانقل المقوي إلى مكان مناسب."]
+ },
+ tenda:{
+  title:"إعداد Tenda",
+  steps:["شغّل المقوي وانتظر حتى يعمل.","اتصل بشبكة المقوي.","افتح صفحة الإعداد أو التطبيق المدعوم.","اختر شبكة WiFi الرئيسية.","أدخل كلمة المرور واحفظ الإعداد."]
+ },
+ mercusys:{
+  title:"إعداد Mercusys",
+  steps:["شغّل الجهاز قرب الراوتر.","اتصل بشبكة المقوي.","افتح تطبيق MERCUSYS أو صفحة الإدارة.","اختر الشبكة الرئيسية.","أدخل كلمة المرور وأكمل الإعداد."]
+ },
+ totolink:{
+  title:"إعداد TOTOLINK",
+  steps:["وصّل الجهاز بالكهرباء.","اتصل بشبكة المقوي.","افتح صفحة الإدارة الخاصة بالطراز.","اختر وضع Repeater أو Range Extender إن توفر.","اختر الشبكة وأدخل كلمة المرور."]
+ },
+ other:{
+  title:"إعداد الشركات الأخرى",
+  steps:["راجع الملصق الموجود على المقوي لمعرفة عنوان الإدارة.","اتصل بشبكة المقوي.","افتح عنوان الإدارة المكتوب على الملصق.","اتبع تعليمات الشركة المصنّعة."]
+ }
+};
+
+function showGuide(){
+ const value=document.getElementById("brand").value;
+ const box=document.getElementById("guide");
+ if(!value){box.classList.add("hidden");return;}
+ const data=guides[value];
+ document.getElementById("guideTitle").textContent=data.title;
+ document.getElementById("guideSteps").innerHTML=
+ data.steps.map((s,i)=>`<div class="step">${i+1}. ${s}</div>`).join("");
+ box.classList.remove("hidden");
 }
-function openPage(url){
- window.open(url,'_blank');
+
+function openRouter(ip){
+ window.location.href="http://"+ip;
 }
 </script>
 </body>
