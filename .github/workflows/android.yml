@@ -51,7 +51,7 @@ jobs:
           cp index.html www/index.html
           npm init -y
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
-          npx cap init "WiFi Repeater Assistant" "com.kadiro.wifirepeater" --web-dir=www
+          npx cap init "WiFi Repeater Assistant V2" "com.kadiro.wifirepeaterassistant.v2" --web-dir=www
           npx cap add android
           npx cap sync android
 
