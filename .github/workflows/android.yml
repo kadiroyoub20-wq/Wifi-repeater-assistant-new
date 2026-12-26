@@ -54,6 +54,15 @@ jobs:
           npx cap init "WiFi Repeater Assistant" "com.kadiro.wifirepeaterassistant.v2" --web-dir=www
           npx cap add android
           npx cap sync android
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          p = Path("android/app/build.gradle")
+          data = p.read_text()
+          data = re.sub(r'versionCode\\s+\\d+', f"versionCode {os.environ['GITHUB_RUN_NUMBER']}", data, count=1)
+          data = re.sub(r'versionName\\s+"[^"]+"', f'versionName "1.0.{os.environ["GITHUB_RUN_NUMBER"]}"', data, count=1)
+          p.write_text(data)
+          PY
           rsvg-convert -w 512 -h 512 wifi-app-icon.svg -o app-icon.png
           for spec in 'mdpi 48' 'hdpi 72' 'xhdpi 96' 'xxhdpi 144' 'xxxhdpi 192'; do
             set -- $spec
