@@ -59,7 +59,7 @@ jobs:
           import os, re
           p = Path("android/app/build.gradle")
           data = p.read_text()
-          data = re.sub(r'versionCode\s+\\d+', f"versionCode {os.environ['GITHUB_RUN_NUMBER']}", data, count=1)
+          data = re.sub(r'versionCode\s+\d+', f"versionCode {os.environ['GITHUB_RUN_NUMBER']}", data, count=1)
           data = re.sub(r'versionName\s+"[^"]+"', f'versionName "1.0.{os.environ["GITHUB_RUN_NUMBER"]}"', data, count=1)
           p.write_text(data)
           PY
